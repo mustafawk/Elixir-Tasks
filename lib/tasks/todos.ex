@@ -1,6 +1,5 @@
 defmodule Tasks.Todos do
   import Ecto.Query, warn: false
-  use Ecto.Schema
   alias Tasks.Repo
   alias Tasks.Todo.Task
 
@@ -31,6 +30,13 @@ defmodule Tasks.Todos do
   #Delete
   def delete_task(%Task{} = task) do
     Repo.delete(task)
+  end
+
+  def del_by_id(id) do
+    case Repo.get(Task, id) do
+      nil-> {:Mustafa_You_MessedUp}
+      task ->  Repo.delete(task)
+    end
   end
 
 end
