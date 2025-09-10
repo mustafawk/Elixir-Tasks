@@ -19,6 +19,10 @@ defmodule TasksWeb.Router do
 
     get "/", PageController, :home
     live "/todos", TodoLive
+    live "/gallerys", GallerysLive.Index, :index
+    live "/gallerys/new", GallerysLive.Form, :new
+    live "/gallerys/:id", GallerysLive.Show, :show
+    live "/gallerys/:id/edit", GallerysLive.Form, :edit
   end
 
   # Other scopes may use custom stacks.
