@@ -33,7 +33,7 @@ defmodule Tasks.Todos do
   end
 
   def del_by_id(id) do
-    case Repo.get(Task, id) do
+    case Repo.get(Tasks.Todo.Task, id) do
       nil-> {:Mustafa_You_MessedUp}
       task ->  Repo.delete(task)
     end

@@ -24,7 +24,7 @@ defmodule TasksWeb.GallerysLive.Show do
         <:item title="Album name">{@gallerys.album_name}</:item>
         <:item title="Artist name">{@gallerys.artist_name}</:item>
         <:item title="Description">{@gallerys.description}</:item>
-        <:item title="Image">{@gallerys.image}</:item>
+        <:item title="Image"><img src={@gallerys.image}></:item>
       </.list>
     </Layouts.app>
     """
