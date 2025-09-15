@@ -18,6 +18,7 @@ defmodule TasksWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+    resources "/posts", PostsController
     live "/todos", TodoLive
     live "/gallerys", GallerysLive.Index, :index
     live "/gallerys/new", GallerysLive.Form, :new

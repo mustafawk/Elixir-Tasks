@@ -1,0 +1,33 @@
+<Layouts.app flash={@flash}>
+  <.header>
+    Listing Posts
+    <:actions>
+      <.button href={~p"/posts/new"}>
+        <.icon name="hero-plus" /> New Posts
+      </.button>
+    </:actions>
+  </.header>
+
+  <.table id="posts" rows={@posts_collection} row_click={&JS.navigate(~p"/posts/#{&1}")}>
+    <:col :let={posts} label="Name">{posts.name}</:col>
+    <:col :let={posts} label="Desc">{posts.desc}</:col>
+    <:col :let={posts} label="Status"> 
+      <%= case posts.status do %>
+       <% 1 -> %> Pending
+       <% 2-> %> In Progress
+       <% 3-> %> Completed
+      <% end %>
+    </:col>
+    <:action :let={posts}>
+      <div class="sr-only">
+        <.link navigate={~p"/posts/#{posts}"}>Show</.link>
+      </div>
+      <.link navigate={~p"/posts/#{posts}/edit"}>Edit</.link>
+    </:action>
+    <:action :let={posts}>
+      <.link href={~p"/posts/#{posts}"} method="delete" data-confirm="Are you sure?">
+        Delete
+      </.link>
+    </:action>
+  </.table>
+</Layouts.app>

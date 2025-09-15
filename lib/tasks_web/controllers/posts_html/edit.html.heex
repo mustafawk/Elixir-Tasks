@@ -1,0 +1,8 @@
+<Layouts.app flash={@flash}>
+  <.header>
+    Edit Posts {@posts.id}
+    <:subtitle>Use this form to manage posts records in your database.</:subtitle>
+  </.header>
+
+  <.posts_form changeset={@changeset} action={~p"/posts/#{@posts}"} return_to={~p"/posts"} />
+</Layouts.app>
