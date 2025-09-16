@@ -24,7 +24,7 @@ defmodule TasksWeb.GallerysLive.Form do
         <div>
           <%= for entry <- @uploads.photo.entries do %>
             <div class ="column">
-              <.live_img_preview entry={entry} height:80px/>
+              <.live_img_preview entry={entry}/>
             </div>
             <div class ="column">
               <progress max="100" value={entry.progress}>{entry.progress}%</progress>
@@ -83,10 +83,6 @@ defmodule TasksWeb.GallerysLive.Form do
   def handle_event("cancel_up",%{"ref" => ref}, socket) do
     {:noreply, cancel_upload(socket, :photo, ref)}
   end
-
- # def handle_event("save", %{"gallerys" => gallerys_params}, socket) do
- #   save_gallerys(socket, socket.assigns.live_action, gallerys_params)
- # end
 
   defp save_gallerys(socket, :edit, gallerys_params) do
     case Gallery.update_gallerys(socket.assigns.gallerys, gallerys_params) do

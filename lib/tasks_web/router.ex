@@ -24,6 +24,11 @@ defmodule TasksWeb.Router do
     live "/gallerys/new", GallerysLive.Form, :new
     live "/gallerys/:id", GallerysLive.Show, :show
     live "/gallerys/:id/edit", GallerysLive.Form, :edit
+    live "/books", BooksLive.Index, :index
+    live "/books/new", BooksLive.Form, :new
+    live "/books/:id", BooksLive.Show, :show
+    live "/books/:id/edit", BooksLive.Form, :edit
+
   end
 
   # Other scopes may use custom stacks.

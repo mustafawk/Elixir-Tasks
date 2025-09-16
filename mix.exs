@@ -21,7 +21,7 @@ defmodule Tasks.MixProject do
   def application do
     [
       mod: {Tasks.Application, []},
-      extra_applications: [:logger, :runtime_tools]
+      extra_applications: [:logger, :runtime_tools, :scrivener_ecto]
     ]
   end
 
@@ -40,6 +40,7 @@ defmodule Tasks.MixProject do
   # Type `mix help deps` for examples and options.
   defp deps do
     [
+      {:plug_crypto, "~> 2.1.1"},
       {:phoenix, "~> 1.8.0"},
       {:phoenix_ecto, "~> 4.5"},
       {:ecto_sql, "~> 3.13"},
@@ -65,7 +66,8 @@ defmodule Tasks.MixProject do
       {:gettext, "~> 0.26"},
       {:jason, "~> 1.2"},
       {:dns_cluster, "~> 0.2.0"},
-      {:bandit, "~> 1.5"}
+      {:bandit, "~> 1.5"},
+      {:scrivener_ecto, "~> 3.0"}
     ]
   end
 
