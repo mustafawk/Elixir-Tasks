@@ -15,6 +15,12 @@
   <.list>
     <:item title="Name">{@posts.name}</:item>
     <:item title="Desc">{@posts.desc}</:item>
-    <:item title="Status">{@posts.status}</:item>
-  </.list>
+    <:item title="Status">
+      <%= case @posts.status do %>
+        <% 1 -> %> Pending
+        <% 2-> %> In Progress
+        <% 3-> %> Completed
+        <% end %>
+    </:item>
+  </.list> 
 </Layouts.app>

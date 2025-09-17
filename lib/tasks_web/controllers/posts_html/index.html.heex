@@ -11,7 +11,7 @@
   <.table id="posts" rows={@posts_collection} row_click={&JS.navigate(~p"/posts/#{&1}")}>
     <:col :let={posts} label="Name">{posts.name}</:col>
     <:col :let={posts} label="Desc">{posts.desc}</:col>
-    <:col :let={posts} label="Status"> 
+    <:col :let={posts} label="Status">1 
       <%= case posts.status do %>
        <% 1 -> %> Pending
        <% 2-> %> In Progress

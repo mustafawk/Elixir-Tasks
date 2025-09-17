@@ -28,6 +28,11 @@ defmodule TasksWeb.Router do
     live "/books/new", BooksLive.Form, :new
     live "/books/:id", BooksLive.Show, :show
     live "/books/:id/edit", BooksLive.Form, :edit
+    live "/students", StudentsLive.Index, :index
+    live "/students/new", StudentsLive.Form, :new
+    live "/students/:id", StudentsLive.Show, :show
+    live "/students/:id/edit", StudentsLive.Form, :edit
+
 
   end
 
