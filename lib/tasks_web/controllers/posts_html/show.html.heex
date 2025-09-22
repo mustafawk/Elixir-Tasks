@@ -1,0 +1,26 @@
+<Layouts.app flash={@flash}>
+  <.header>
+    Posts {@posts.id}
+    <:subtitle>This is a posts record from your database.</:subtitle>
+    <:actions>
+      <.button navigate={~p"/posts"}>
+        <.icon name="hero-arrow-left" />
+      </.button>
+      <.button variant="primary" navigate={~p"/posts/#{@posts}/edit?return_to=show"}>
+        <.icon name="hero-pencil-square" /> Edit posts
+      </.button>
+    </:actions>
+  </.header>
+
+  <.list>
+    <:item title="Name">{@posts.name}</:item>
+    <:item title="Desc">{@posts.desc}</:item>
+    <:item title="Status">
+      <%= case @posts.status do %>
+        <% 1 -> %> Pending
+        <% 2-> %> In Progress
+        <% 3-> %> Completed
+        <% end %>
+    </:item>
+  </.list> 
+</Layouts.app>

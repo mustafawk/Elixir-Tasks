@@ -18,6 +18,22 @@ defmodule TasksWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+    resources "/posts", PostsController
+    live "/todos", TodoLive
+    live "/gallerys", GallerysLive.Index, :index
+    live "/gallerys/new", GallerysLive.Form, :new
+    live "/gallerys/:id", GallerysLive.Show, :show
+    live "/gallerys/:id/edit", GallerysLive.Form, :edit
+    live "/books", BooksLive.Index, :index
+    live "/books/new", BooksLive.Form, :new
+    live "/books/:id", BooksLive.Show, :show
+    live "/books/:id/edit", BooksLive.Form, :edit
+    live "/students", StudentsLive.Index, :index
+    live "/students/new", StudentsLive.Form, :new
+    live "/students/:id", StudentsLive.Show, :show
+    live "/students/:id/edit", StudentsLive.Form, :edit
+
+
   end
 
   # Other scopes may use custom stacks.

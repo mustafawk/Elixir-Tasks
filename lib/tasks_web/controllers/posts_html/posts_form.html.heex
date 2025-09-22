@@ -1,0 +1,9 @@
+<.form :let={f} for={@changeset} action={@action}>
+  <.input field={f[:name]} type="text" label="Name" />
+  <.input field={f[:desc]} type="textarea" label="Desc" />
+  <.input field={f[:status]} type="select" options={[{"Pending", 1}, {"In Progress", 2}, {"Complete", 3}]} label="Status" />
+  <footer>
+    <.button variant="primary">Save Posts</.button>
+    <.button :if={@return_to} href={@return_to}>Cancel</.button>
+  </footer>
+</.form>
