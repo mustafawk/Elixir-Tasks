@@ -17,22 +17,25 @@ defmodule TasksWeb.GallerysLive.Form do
         <.input field={@form[:album_name]} type="text" label="Album name" />
         <.input field={@form[:artist_name]} type="text" label="Artist name" />
         <.input field={@form[:description]} type="text" label="Description" />
-        <.live_file_input required style="padding: 10px; font-family: sans-serif;
+        <.live_file_input
+          required
+          style="padding: 10px; font-family: sans-serif;
            border-with: 2px;"
-        upload={@uploads.photo} />
+          upload={@uploads.photo}
+        />
 
         <div>
           <%= for entry <- @uploads.photo.entries do %>
-            <div class ="column">
-              <.live_img_preview entry={entry}/>
+            <div class="column">
+              <.live_img_preview entry={entry} />
             </div>
-            <div class ="column">
+            <div class="column">
               <progress max="100" value={entry.progress}>{entry.progress}%</progress>
             </div>
-            <div class ="column" style="height: 50px">
-             <.button type="submit" phx-click="cancel_up" phx-value-ref={entry.ref}  >Cancel</.button>
+            <div class="column" style="height: 50px">
+              <.button type="submit" phx-click="cancel_up" phx-value-ref={entry.ref}>Cancel</.button>
             </div>
-          <%end%>
+          <% end %>
         </div>
 
         <footer>
@@ -49,7 +52,7 @@ defmodule TasksWeb.GallerysLive.Form do
     {:ok,
      socket
      |> assign(:return_to, return_to(params["return_to"]))
-     |> allow_upload( :photo, accept: ~w(.png .jpg .jpeg .heif), max_entries: 1)
+     |> allow_upload(:photo, accept: ~w(.png .jpg .jpeg .heif), max_entries: 1)
      |> apply_action(socket.assigns.live_action, params)}
   end
 
@@ -80,7 +83,26 @@ defmodule TasksWeb.GallerysLive.Form do
     {:noreply, assign(socket, form: to_form(changeset, action: :validate))}
   end
 
-  def handle_event("cancel_up",%{"ref" => ref}, socket) do
+  @impl Phoenix.LiveView
+  def handle_event("save", %{"gallerys" => gallerys_params}, socket) do
+    uploaded_files =
+      consume_uploaded_entries(socket, :photo, fn %{path: path}, entry ->
+        dest = Path.join([:code.priv_dir(:tasks), "static", "uploads", entry.client_name])
+        name = entry.client_name
+        File.cp!(path, dest)
+        {:ok, ~p"/uploads/#{name}"}
+      end)
+
+    gallerys_params =
+      case uploaded_files do
+        [file | _] -> Map.put(gallerys_params, "image", file)
+        _ -> gallerys_params
+      end
+
+    save_gallerys(socket, socket.assigns.live_action, gallerys_params)
+  end
+
+  def handle_event("cancel_up", %{"ref" => ref}, socket) do
     {:noreply, cancel_upload(socket, :photo, ref)}
   end
 
@@ -110,25 +132,7 @@ defmodule TasksWeb.GallerysLive.Form do
     end
   end
 
-  @impl Phoenix.LiveView
-def handle_event("save", %{"gallerys" => gallerys_params}, socket) do
-  uploaded_files =
-      consume_uploaded_entries(socket, :photo, fn %{path: path}, entry ->
-        dest = Path.join([:code.priv_dir(:tasks), "static", "uploads", entry.client_name])
-        name=entry.client_name
-        File.cp!(path, dest)
-        {:ok, ~p"/uploads/#{name}"}
-      end)
 
-  gallerys_params =
-    case uploaded_files do
-      [file | _] -> Map.put(gallerys_params, "image", file)
-      _ -> gallerys_params
-    end
-
-  save_gallerys(socket, socket.assigns.live_action, gallerys_params)
-
-end
 
   defp return_path("index", _gallerys), do: ~p"/gallerys"
   defp return_path("show", gallerys), do: ~p"/gallerys/#{gallerys}"

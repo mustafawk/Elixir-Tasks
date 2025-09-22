@@ -10,8 +10,8 @@ defmodule TasksWeb.StudentsLive.Index do
       <.header>
         Student List
         <div style="display: flex; align-items: center; border-radius: 5px; padding: 5px;  background-color: #103b47ff;">
-          <form action="search" phx-change="search" id="12">
-            <input type="text" id="fname" name="fname" style="background-color: #ffffffff; border-radius: 10px; color: black" />
+          <form action="search" phx-change="search" phx-click="search" id="12">
+            <input phx-click="search" type="text" id="fname" name="fname" style="background-color: #ffffffff; border-radius: 10px; color: black" />
             <select name="opt" id="opt" form="12" style="text-color: black">
               <option value="nn">Name</option>
               <option value="rr">Roll Number</option>
@@ -54,7 +54,7 @@ defmodule TasksWeb.StudentsLive.Index do
   end
 
   @impl true
-  def mount(params, _session, socket) do
+  def mount(_params, _session, socket) do
     {:ok,
      socket
      |> assign(:page_title, "Listing Students")

@@ -1,4 +1,5 @@
 import Config
+config :tasks, Oban, testing: :manual
 
 # Configure your database
 #
