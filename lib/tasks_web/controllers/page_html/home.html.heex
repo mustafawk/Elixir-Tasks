@@ -1,9 +1,13 @@
-<div>
-  <.button href="http://localhost:4000/todos" >Task 1</.button>
-  <.button href="http://localhost:4000/gallerys" >Task 2</.button>
-  <.button href="http://localhost:4000/posts" >Task 3</.button>
-  <.button href="http://localhost:4000/books" >Task 4</.button>
-  <.button href="http://localhost:4000/students" >Task 5</.button>
-  <.button href="http://localhost:4000/todos" >Task 6</.button>
-  <.button href="http://localhost:4000/todos" >Task 7</.button>
+<div class="p-10 space-y-6">
+  <h1 class="text-2xl font-bold mb-6">Elixir Phoenix Tasks</h1>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <.button href={~p"/todos"}>Task 1: Todo CRUD (Manual)</.button>
+    <.button href={~p"/gallerys"}>Task 2: Gallery CRUD (Live + File Upload)</.button>
+    <.button href={~p"/posts"}>Task 3: Post CRUD (Controllers/Templates)</.button>
+    <.button href={~p"/books"}>Task 4: Book CRUD (Pagination)</.button>
+    <.button href={~p"/students"}>Task 5: Student CRUD (Search)</.button>
+    <.button href={~p"/messeges"}>Task 6: Chat (PubSub)</.button>
+    <.button href={~p"/lists"}>Task 7: Tasks + Oban Worker</.button>
+  </div>
 </div>

@@ -73,6 +73,4 @@ defmodule TasksWeb.BooksLive.Index do
 
     {:noreply, stream_delete(socket, :books_collection, books)}
   end
-
-
 end
