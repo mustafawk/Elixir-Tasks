@@ -21,10 +21,16 @@ defmodule Tasks.GalleryTest do
     end
 
     test "create_gallerys/1 with valid data creates a gallerys" do
-      valid_attrs = %{"": "some ", description: "some description", image: "some image", album_name: "some album_name", artist_name: "some artist_name"}
+      valid_attrs = %{
+        "": "some ",
+        description: "some description",
+        image: "some image",
+        album_name: "some album_name",
+        artist_name: "some artist_name"
+      }
 
       assert {:ok, %Gallerys{} = gallerys} = Gallery.create_gallerys(valid_attrs)
-      assert gallerys. == "some "
+      assert gallerys.==("some ")
       assert gallerys.description == "some description"
       assert gallerys.image == "some image"
       assert gallerys.album_name == "some album_name"
@@ -37,10 +43,17 @@ defmodule Tasks.GalleryTest do
 
     test "update_gallerys/2 with valid data updates the gallerys" do
       gallerys = gallerys_fixture()
-      update_attrs = %{"": "some updated ", description: "some updated description", image: "some updated image", album_name: "some updated album_name", artist_name: "some updated artist_name"}
+
+      update_attrs = %{
+        "": "some updated ",
+        description: "some updated description",
+        image: "some updated image",
+        album_name: "some updated album_name",
+        artist_name: "some updated artist_name"
+      }
 
       assert {:ok, %Gallerys{} = gallerys} = Gallery.update_gallerys(gallerys, update_attrs)
-      assert gallerys. == "some updated "
+      assert gallerys.==("some updated ")
       assert gallerys.description == "some updated description"
       assert gallerys.image == "some updated image"
       assert gallerys.album_name == "some updated album_name"
@@ -83,7 +96,13 @@ defmodule Tasks.GalleryTest do
     end
 
     test "create_gallerys/1 with valid data creates a gallerys" do
-      valid_attrs = %{string: "some string", description: "some description", image: "some image", album_name: "some album_name", artist_name: "some artist_name"}
+      valid_attrs = %{
+        string: "some string",
+        description: "some description",
+        image: "some image",
+        album_name: "some album_name",
+        artist_name: "some artist_name"
+      }
 
       assert {:ok, %Gallerys{} = gallerys} = Gallery.create_gallerys(valid_attrs)
       assert gallerys.string == "some string"
@@ -99,7 +118,14 @@ defmodule Tasks.GalleryTest do
 
     test "update_gallerys/2 with valid data updates the gallerys" do
       gallerys = gallerys_fixture()
-      update_attrs = %{string: "some updated string", description: "some updated description", image: "some updated image", album_name: "some updated album_name", artist_name: "some updated artist_name"}
+
+      update_attrs = %{
+        string: "some updated string",
+        description: "some updated description",
+        image: "some updated image",
+        album_name: "some updated album_name",
+        artist_name: "some updated artist_name"
+      }
 
       assert {:ok, %Gallerys{} = gallerys} = Gallery.update_gallerys(gallerys, update_attrs)
       assert gallerys.string == "some updated string"
@@ -145,7 +171,12 @@ defmodule Tasks.GalleryTest do
     end
 
     test "create_gallerys/1 with valid data creates a gallerys" do
-      valid_attrs = %{description: "some description", image: "some image", album_name: "some album_name", artist_name: "some artist_name"}
+      valid_attrs = %{
+        description: "some description",
+        image: "some image",
+        album_name: "some album_name",
+        artist_name: "some artist_name"
+      }
 
       assert {:ok, %Gallerys{} = gallerys} = Gallery.create_gallerys(valid_attrs)
       assert gallerys.description == "some description"
@@ -160,7 +191,13 @@ defmodule Tasks.GalleryTest do
 
     test "update_gallerys/2 with valid data updates the gallerys" do
       gallerys = gallerys_fixture()
-      update_attrs = %{description: "some updated description", image: "some updated image", album_name: "some updated album_name", artist_name: "some updated artist_name"}
+
+      update_attrs = %{
+        description: "some updated description",
+        image: "some updated image",
+        album_name: "some updated album_name",
+        artist_name: "some updated artist_name"
+      }
 
       assert {:ok, %Gallerys{} = gallerys} = Gallery.update_gallerys(gallerys, update_attrs)
       assert gallerys.description == "some updated description"

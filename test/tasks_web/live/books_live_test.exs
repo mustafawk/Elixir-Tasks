@@ -5,7 +5,11 @@ defmodule TasksWeb.BooksLiveTest do
   import Tasks.BookFixtures
 
   @create_attrs %{title: "some title", author: "some author", summary: "some summary"}
-  @update_attrs %{title: "some updated title", author: "some updated author", summary: "some updated summary"}
+  @update_attrs %{
+    title: "some updated title",
+    author: "some updated author",
+    summary: "some updated summary"
+  }
   @invalid_attrs %{title: nil, author: nil, summary: nil}
   defp create_books(_) do
     books = books_fixture()

@@ -6,8 +6,8 @@
     <ul class="space-y-2">
       <%= for messege <- @messeges do %>
         <li class="p-3 border rounded shadow">
-          <p><strong>{messege.user.email}</strong> <%= messege.content %></p>
-          <p class="text-sm text-gray-500">ID: <%= messege.user.id %></p>
+          <p><strong>{messege.user.email}</strong> {messege.content}</p>
+          <p class="text-sm text-gray-500">ID: {messege.user.id}</p>
         </li>
       <% end %>
     </ul>
@@ -19,5 +19,5 @@
     <.button class="px-4 py-2 bg-blue-600 text-white rounded">Send</.button>
   </.form>
 
-  <hr class="my-6" /> 
+  <hr class="my-6" />
 </div>

@@ -6,7 +6,6 @@ defmodule TasksWeb.GallerysLive.Index do
   @impl true
   def render(assigns) do
     ~H"""
-
     <Layouts.app flash={@flash}>
       <.header>
         Listing Gallerys
@@ -25,7 +24,9 @@ defmodule TasksWeb.GallerysLive.Index do
         <:col :let={{_id, gallerys}} label="Album name">{gallerys.album_name}</:col>
         <:col :let={{_id, gallerys}} label="Artist name">{gallerys.artist_name}</:col>
         <:col :let={{_id, gallerys}} label="Description">{gallerys.description}</:col>
-        <:col :let={{_id, gallerys}} label="Image"><img src={gallerys.image} alt="Mustafa is Cool"></:col>
+        <:col :let={{_id, gallerys}} label="Image">
+          <img src={gallerys.image} alt="Mustafa is Cool" />
+        </:col>
         <:action :let={{_id, gallerys}}>
           <div class="sr-only">
             <.link navigate={~p"/gallerys/#{gallerys}"}>Show</.link>
@@ -50,9 +51,8 @@ defmodule TasksWeb.GallerysLive.Index do
     {:ok,
      socket
      |> assign(:page_title, "Listing Gallerys")
-     |> allow_upload( :photo, accept: ~w(.png .jpg .jpeg .heif), max_entries: 1)
+     |> allow_upload(:photo, accept: ~w(.png .jpg .jpeg .heif), max_entries: 1)
      |> stream(:gallerys_collection, list_gallerys())}
-
   end
 
   @impl true

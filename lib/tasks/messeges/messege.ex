@@ -13,5 +13,5 @@ defmodule Tasks.Messeges.Messege do
     messege
     |> cast(attrs, [:content, :user_id])
     |> validate_required([:content, :user_id])
-   end
+  end
 end

@@ -3,14 +3,14 @@ defmodule Tasks.Todos do
   alias Tasks.Repo
   alias Tasks.Todo.Task
 
-  #Create
+  # Create
   def create_tasks do
     %Task{}
     |> Task.changeset(%{name: "New Task", desc: "Task Description", status: false})
     |> Repo.insert()
   end
 
-   def create_tasks({n,d,_s}) do
+  def create_tasks({n, d, _s}) do
     %Task{}
     |> Task.changeset(%{name: n, desc: d, status: "false"})
     |> Repo.insert()
@@ -20,23 +20,22 @@ defmodule Tasks.Todos do
     Repo.all(Task)
   end
 
-  #Update
+  # Update
   def update_task(%Task{} = task, attrs) do
     task
     |> Task.changeset(attrs)
     |> Repo.update()
   end
 
-  #Delete
+  # Delete
   def delete_task(%Task{} = task) do
     Repo.delete(task)
   end
 
   def del_by_id(id) do
     case Repo.get(Tasks.Todo.Task, id) do
-      nil-> {:Mustafa_You_MessedUp}
-      task ->  Repo.delete(task)
+      nil -> {:Mustafa_You_MessedUp}
+      task -> Repo.delete(task)
     end
   end
-
 end

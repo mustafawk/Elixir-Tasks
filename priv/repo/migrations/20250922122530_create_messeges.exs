@@ -10,6 +10,5 @@ defmodule Tasks.Repo.Migrations.CreateMesseges do
     end
 
     create index(:messeges, [:user_id])
-
   end
 end

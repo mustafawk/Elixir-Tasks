@@ -3,7 +3,6 @@ defmodule Tasks.Repo.Migrations.CreateUsersTable do
 
   def change do
     create table(:tasks) do
-
       add :name, :string
       add :desc, :string
       add :status, :boolean, default: false
@@ -11,5 +10,4 @@ defmodule Tasks.Repo.Migrations.CreateUsersTable do
       timestamps(type: :utc_datetime)
     end
   end
-
 end

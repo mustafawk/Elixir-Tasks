@@ -4,8 +4,16 @@ defmodule TasksWeb.StudentsLiveTest do
   import Phoenix.LiveViewTest
   import Tasks.StudentFixtures
 
-  @create_attrs %{name: "some name", roll_number: "some roll_number", department: "some department"}
-  @update_attrs %{name: "some updated name", roll_number: "some updated roll_number", department: "some updated department"}
+  @create_attrs %{
+    name: "some name",
+    roll_number: "some roll_number",
+    department: "some department"
+  }
+  @update_attrs %{
+    name: "some updated name",
+    roll_number: "some updated roll_number",
+    department: "some updated department"
+  }
   @invalid_attrs %{name: nil, roll_number: nil, department: nil}
   defp create_students(_) do
     students = students_fixture()

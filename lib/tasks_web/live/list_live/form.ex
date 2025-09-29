@@ -5,7 +5,6 @@ defmodule TasksWeb.ListLive.Form do
   alias Tasks.Lists.List
   alias Tasks.Workers.CompleteJob
 
-
   @impl true
   def render(assigns) do
     ~H"""
@@ -18,7 +17,12 @@ defmodule TasksWeb.ListLive.Form do
       <.form for={@form} id="list-form" phx-change="validate" phx-submit="save">
         <.input field={@form[:name]} type="text" label="Name" />
         <.input field={@form[:desc]} type="text" label="Desc" />
-         <.input field={@form[:status]} type="select" options={[{"Pending", 1}, {"In Progress", 2}, {"Complete", 3}]} label="Status" />
+        <.input
+          field={@form[:status]}
+          type="select"
+          options={[{"Pending", 1}, {"In Progress", 2}, {"Complete", 3}]}
+          label="Status"
+        />
         <footer>
           <.button phx-disable-with="Saving..." variant="primary">Save List</.button>
           <.button navigate={return_path(@return_to, @list)}>Cancel</.button>
@@ -70,11 +74,12 @@ defmodule TasksWeb.ListLive.Form do
   defp save_list(socket, :edit, list_params) do
     case Lists.update_list(socket.assigns.list, list_params) do
       {:ok, list} ->
-       if(list.status == 3) do
+        if(list.status == 3) do
           %{"list_id" => list.id}
           |> CompleteJob.new(scheduled_at: DateTime.add(DateTime.utc_now(), 10))
           |> Oban.insert()
-       end
+        end
+
         {:noreply,
          socket
          |> put_flash(:info, "List updated successfully")
@@ -92,7 +97,8 @@ defmodule TasksWeb.ListLive.Form do
           %{"list_id" => list.id}
           |> CompleteJob.new(scheduled_at: DateTime.add(DateTime.utc_now(), 10))
           |> Oban.insert()
-       end
+        end
+
         {:noreply,
          socket
          |> put_flash(:info, "List created successfully")

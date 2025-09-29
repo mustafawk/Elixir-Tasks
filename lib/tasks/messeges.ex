@@ -45,9 +45,8 @@ defmodule Tasks.Messeges do
   end
 
   def list_all do
-  Repo.all(Messege) |> Repo.preload(:user)
-end
-
+    Repo.all(Messege) |> Repo.preload(:user)
+  end
 
   @doc """
   Gets a single messege.
@@ -84,13 +83,13 @@ end
     |> Messege.changeset(attrs)
     |> Repo.insert()
     |> case do
-     {:ok, messege} ->
-       broadcast_messege({:created, messege})
-       {:ok, messege}
+      {:ok, messege} ->
+        broadcast_messege({:created, messege})
+        {:ok, messege}
 
       {:error, changeset} ->
         {:error, changeset}
-  end
+    end
   end
 
   @doc """
@@ -108,6 +107,7 @@ end
   def update_messege(%User{} = user, %Messege{} = messege, attrs) do
     true = messege.user_id == user.id
     attrs = Map.put(attrs, :user_id, user.id)
+
     with {:ok, messege = %Messege{}} <-
            messege
            |> Messege.changeset(attrs)
@@ -132,7 +132,6 @@ end
   def delete_messege(%User{} = user, %Messege{} = messege) do
     true = messege.user_id == user.id
 
-
     with {:ok, messege = %Messege{}} <-
            Repo.delete(messege) do
       broadcast_messege({:deleted, messege})
@@ -150,7 +149,7 @@ end
 
   """
   def change_messege(%Messege{} = messege, attrs \\ %{}) do
-  messege
-  |> Messege.changeset(attrs)
-end
+    messege
+    |> Messege.changeset(attrs)
+  end
 end

@@ -4,8 +4,18 @@ defmodule TasksWeb.GallerysLiveTest do
   import Phoenix.LiveViewTest
   import Tasks.GalleryFixtures
 
-  @create_attrs %{description: "some description", image: "some image", album_name: "some album_name", artist_name: "some artist_name"}
-  @update_attrs %{description: "some updated description", image: "some updated image", album_name: "some updated album_name", artist_name: "some updated artist_name"}
+  @create_attrs %{
+    description: "some description",
+    image: "some image",
+    album_name: "some album_name",
+    artist_name: "some artist_name"
+  }
+  @update_attrs %{
+    description: "some updated description",
+    image: "some updated image",
+    album_name: "some updated album_name",
+    artist_name: "some updated artist_name"
+  }
   @invalid_attrs %{description: nil, image: nil, album_name: nil, artist_name: nil}
   defp create_gallerys(_) do
     gallerys = gallerys_fixture()

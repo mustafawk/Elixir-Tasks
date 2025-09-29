@@ -132,8 +132,6 @@ defmodule TasksWeb.GallerysLive.Form do
     end
   end
 
-
-
   defp return_path("index", _gallerys), do: ~p"/gallerys"
   defp return_path("show", gallerys), do: ~p"/gallerys/#{gallerys}"
 end

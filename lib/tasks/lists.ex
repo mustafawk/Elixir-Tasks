@@ -68,11 +68,9 @@ defmodule Tasks.Lists do
 
   """
   def update_list(%List{} = list, attrs) do
-
     list
     |> List.changeset(attrs)
     |> Repo.update()
-
   end
 
   @doc """

@@ -7,13 +7,13 @@ defmodule Tasks.MessegesFixtures do
   @doc """
   Generate a messege.
   """
-  def messege_fixture(scope, attrs \\ %{}) do
+  def messege_fixture(_scope, attrs \\ %{}) do
     attrs =
       Enum.into(attrs, %{
         content: "some content"
       })
 
-    {:ok, messege} = Tasks.Messeges.create_messege(scope, attrs)
+    {:ok, messege} = Tasks.Messeges.create_messege(attrs)
     messege
   end
 end
