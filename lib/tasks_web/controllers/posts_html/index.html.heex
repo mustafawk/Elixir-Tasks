@@ -12,7 +12,6 @@
     <:col :let={posts} label="Name">{posts.name}</:col>
     <:col :let={posts} label="Desc">{posts.desc}</:col>
     <:col :let={posts} label="Status">
-      1
       <%= case posts.status do %>
         <% 1 -> %>
           Pending

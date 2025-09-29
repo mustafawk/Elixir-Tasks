@@ -68,6 +68,11 @@ defmodule TasksWeb.StudentsLive.Index do
   end
 
   @impl true
+  def handle_event("search", %{"value" => ""}, socket) do
+    {:noreply, stream(socket, :students_collection, list_students())}
+  end
+
+  @impl true
   def handle_event("search", %{"fname" => fname, "opt" => opt}, socket) do
     search = Student.search_students(fname, opt)
     {:noreply, stream(socket, :students_collection, search, reset: true)}
