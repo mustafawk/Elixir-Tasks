@@ -22,20 +22,17 @@ defmodule Tasks.Student do
   end
 
   def search_students(ss, opt) do
-
     search_for = "%#{ss}%"
 
     query =
-    case opt do
-      "nn"-> from p in Students, where: ilike(p.name, ^search_for)
-      "rr"-> from p in Students, where: ilike(p.roll_number, ^search_for)
-      "dd"-> from p in Students, where: ilike(p.department, ^search_for)
-      _->  from p in Students, where: ilike(p.name, ^search_for)
-
-    end
+      case opt do
+        "nn" -> from p in Students, where: ilike(p.name, ^search_for)
+        "rr" -> from p in Students, where: ilike(p.roll_number, ^search_for)
+        "dd" -> from p in Students, where: ilike(p.department, ^search_for)
+        _ -> from p in Students, where: ilike(p.name, ^search_for)
+      end
 
     Repo.all(query)
-
   end
 
   @doc """

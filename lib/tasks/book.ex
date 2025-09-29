@@ -107,6 +107,4 @@ defmodule Tasks.Book do
     |> order_by(:id)
     |> Repo.paginate(params)
   end
-
-
 end

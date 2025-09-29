@@ -39,15 +39,12 @@ defmodule TasksWeb.BooksLive.Index do
             Delete
           </.link>
         </:action>
-
       </.table>
       <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 10px; box-sizing: border-box;">
         <.button navigate={~p"/books?page=#{@page.page_number - 1}"}>Prev</.button>
         {@page.page_number}/{@page.total_pages}
         <.button navigate={~p"/books?page=#{@page.page_number + 1}"}>Next</.button>
       </div>
-
-
     </Layouts.app>
     """
   end
@@ -60,11 +57,11 @@ defmodule TasksWeb.BooksLive.Index do
      |> stream(:books_collection, Book.list_books_paginated(params))}
   end
 
-   @impl true
-   def handle_params(params, _url, socket) do
-      page = Book.list_books_paginated(params)
-      {:noreply, assign(socket, :page, page)}
-   end
+  @impl true
+  def handle_params(params, _url, socket) do
+    page = Book.list_books_paginated(params)
+    {:noreply, assign(socket, :page, page)}
+  end
 
   @impl true
   def handle_event("delete", %{"id" => id}, socket) do
@@ -72,9 +69,5 @@ defmodule TasksWeb.BooksLive.Index do
     {:ok, _} = Book.delete_books(books)
 
     {:noreply, stream_delete(socket, :books_collection, books)}
-  end
-
-  defp list_books() do
-    Book.list_books()
   end
 end

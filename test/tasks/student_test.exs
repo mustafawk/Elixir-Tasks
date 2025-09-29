@@ -21,7 +21,11 @@ defmodule Tasks.StudentTest do
     end
 
     test "create_students/1 with valid data creates a students" do
-      valid_attrs = %{name: "some name", roll_number: "some roll_number", department: "some department"}
+      valid_attrs = %{
+        name: "some name",
+        roll_number: "some roll_number",
+        department: "some department"
+      }
 
       assert {:ok, %Students{} = students} = Student.create_students(valid_attrs)
       assert students.name == "some name"
@@ -35,7 +39,12 @@ defmodule Tasks.StudentTest do
 
     test "update_students/2 with valid data updates the students" do
       students = students_fixture()
-      update_attrs = %{name: "some updated name", roll_number: "some updated roll_number", department: "some updated department"}
+
+      update_attrs = %{
+        name: "some updated name",
+        roll_number: "some updated roll_number",
+        department: "some updated department"
+      }
 
       assert {:ok, %Students{} = students} = Student.update_students(students, update_attrs)
       assert students.name == "some updated name"

@@ -4,9 +4,8 @@ defmodule Tasks.Repo do
     adapter: Ecto.Adapters.Postgres
 
   use Scrivener, page_size: 10
-
 end
 
-#query = from b in Book, order_by: [asc: b.inserted_at, asc: b.id]
+# query = from b in Book, order_by: [asc: b.inserted_at, asc: b.id]
 
-#page = Tasks.Repo.paginate(query, cursor_fields: [:inserted_at, :id, :title, :author, :summary], limit: 10)
+# page = Tasks.Repo.paginate(query, cursor_fields: [:inserted_at, :id, :title, :author, :summary], limit: 10)

@@ -35,7 +35,12 @@ defmodule Tasks.BookTest do
 
     test "update_books/2 with valid data updates the books" do
       books = books_fixture()
-      update_attrs = %{title: "some updated title", author: "some updated author", summary: "some updated summary"}
+
+      update_attrs = %{
+        title: "some updated title",
+        author: "some updated author",
+        summary: "some updated summary"
+      }
 
       assert {:ok, %Books{} = books} = Book.update_books(books, update_attrs)
       assert books.title == "some updated title"

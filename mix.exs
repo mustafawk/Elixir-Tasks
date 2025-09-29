@@ -40,6 +40,7 @@ defmodule Tasks.MixProject do
   # Type `mix help deps` for examples and options.
   defp deps do
     [
+      {:bcrypt_elixir, "~> 3.0"},
       {:plug_crypto, "~> 2.1.1"},
       {:phoenix, "~> 1.8.0"},
       {:phoenix_ecto, "~> 4.5"},
@@ -67,7 +68,9 @@ defmodule Tasks.MixProject do
       {:jason, "~> 1.2"},
       {:dns_cluster, "~> 0.2.0"},
       {:bandit, "~> 1.5"},
-      {:scrivener_ecto, "~> 3.0"}
+      {:scrivener_ecto, "~> 3.0"},
+      {:oban, "~> 2.17"},
+      {:igniter, "~> 0.5", only: [:dev]}
     ]
   end
 

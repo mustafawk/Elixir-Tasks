@@ -16,6 +16,4 @@ defmodule Tasks.Todo.Task do
     |> cast(attrs, [:name, :desc, :status])
     |> validate_required([:name, :desc, :status])
   end
-
-
 end
